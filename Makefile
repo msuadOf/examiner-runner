@@ -10,7 +10,7 @@ EXAMINER_DIR=$(WORK_DIR)/$(EXAMINER)
 MRA_TOOLS_DIR=$(WORK_DIR)/$(MRA_TOOLS)
 
 ifeq ($(wildcard $(EXAMINER_DIR)/README.md),)
-  $(shell git clone git@github.com:valour01/examiner.git $(EXAMINER_DIR))
+  $(shell git clone git@github.com:msuadOf/examiner.git $(EXAMINER_DIR))
 endif
 
 ifeq ($(wildcard $(MRA_TOOLS_DIR)/README.md),)
