@@ -54,9 +54,9 @@ init: init-mra_tools-$(MRA_TOOLS_VERSION)
 ins-v8.6-A64:
 	mkdir -p out/
 	python $(EXAMINER_DIR)/test-generator/instrs2asl.py \
-		'--altslicesyntax' \
-        '--demangle' \
-        '--verbose' \
+		--altslicesyntax \
+        --demangle \
+        --verbose \
 		-o out/arch \
 		--arch AArch64 \
 		--encoding A32 \
@@ -67,10 +67,22 @@ ins-v8.2-A64:
 		'--altslicesyntax' \
         '--demangle' \
         '--verbose' \
+		--sail_asts out/sail_asts \
 		-o out/arch \
 		--arch AArch64 \
 		--encoding A32 \
 		$(realpath $(MRA_TOOLS_DIR)/v8.2/ISA_v82A_A64_xml_00bet3.1)
+ins-v8.2-A32:
+	mkdir -p out/
+	python $(EXAMINER_DIR)/test-generator/instrs2asl.py \
+		'--altslicesyntax' \
+        '--demangle' \
+        '--verbose' \
+		-o out/arch \
+		--arch AArch32 \
+		--encoding A32 \
+		$(realpath $(MRA_TOOLS_DIR)/v8.2/ISA_v82A_AArch32_xml_00bet3.1)
+
 ins:ins-$(MRA_TOOLS_VERSION)-A64
 
 clean:
